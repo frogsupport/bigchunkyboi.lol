@@ -7,11 +7,15 @@
 </body>
 
 <script>
-
     let ws;
     // wss=web socket secure ws=web socket
-    const proto = window.location.protocol === 'https:' ? 'wss' : 'ws'
-    ws = new WebSocket(`${proto}://${window.location.host}`);
+    try {
+
+        const proto = window.location.protocol === 'https:' ? 'wss' : 'ws'
+        ws = new WebSocket(`${proto}://${window.location.host}`);
+    } catch (e) {
+        console.error(e.message)
+    }
 
     ws.onmessage = (event) => {
         console.log(event.data)
